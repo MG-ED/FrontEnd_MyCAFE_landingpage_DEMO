@@ -23,6 +23,14 @@ const socialIcons = {
   ),
 }
 
+// Real destinations for the footer's off-site links
+const linkUrls = {
+  'App Download': 'https://play.google.com/store/search?q=mycafe&c=apps',
+  Instagram: 'https://www.instagram.com/kenjirohatashi/?hl=en',
+  Facebook: 'https://www.facebook.com/edison.estrabela.395/',
+  YouTube: 'https://www.youtube.com/@EdisonEstrabela',
+}
+
 export function Footer() {
   const [open, setOpen] = useState(null) // 'privacy' | 'terms' | null
   const [accepted, setAccepted] = useState({ privacy: false, terms: false })
@@ -54,7 +62,11 @@ export function Footer() {
               <ul style={{ listStyle:'none', margin:0, padding:0, display:'flex', flexDirection:'column', gap:10 }}>
                 {links.map(link => (
                   <li key={link}>
-                    <a href="#" style={{
+                    <a
+                      href={linkUrls[link] || '#'}
+                      target={linkUrls[link] ? '_blank' : undefined}
+                      rel={linkUrls[link] ? 'noopener noreferrer' : undefined}
+                      style={{
                       fontFamily:"'Lora',serif",
                       fontSize: 13,
                       color: 'rgba(224,200,176,0.58)',

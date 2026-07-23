@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { blogs } from '../data'
 import AshlyImg from '../assets/Ashly.png'
@@ -18,6 +19,7 @@ const blogBgs = [
 ]
 
 export function Blogs() {
+  const [expanded, setExpanded] = useState({})
   return (
     <motion.section
       id="blog"
@@ -54,6 +56,7 @@ export function Blogs() {
           display: 'grid',
           gridTemplateColumns: 'repeat(3, 1fr)',
           gap: 16,
+          alignItems: 'start',
         }} className="blogs-grid">
           {blogs.map((b, i) => (
             <motion.article key={b.id}
@@ -140,12 +143,21 @@ export function Blogs() {
                   color: 'var(--text-mid)',
                   margin: '0 0 12px',
                   flex: 1,
-                  display: '-webkit-box',
-                  WebkitLineClamp: 4,
+                  display: expanded[b.id] ? 'block' : '-webkit-box',
+                  WebkitLineClamp: expanded[b.id] ? 'unset' : 4,
                   WebkitBoxOrient: 'vertical',
-                  overflow: 'hidden',
+                  overflow: expanded[b.id] ? 'visible' : 'hidden',
                 }}>{b.excerpt}</p>
-                <button className="btn-read-more" style={{ alignSelf:'flex-start' }}>READ MORE</button>
+                <button
+                  className="btn-read-more"
+                  style={{ alignSelf:'flex-start' }}
+                  onClick={(e) => {
+                    e.stopPropagation()
+                    setExpanded(prev => ({ ...prev, [b.id]: !prev[b.id] }))
+                  }}
+                >
+                  {expanded[b.id] ? 'READ LESS' : 'READ MORE'}
+                </button>
               </div>
             </motion.article>
           ))}

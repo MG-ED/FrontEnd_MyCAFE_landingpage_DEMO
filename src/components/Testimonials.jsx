@@ -1,130 +1,44 @@
+import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { testimonials } from '../data'
-
-const StarIcon = () => (
-  <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-    <path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/>
-  </svg>
-)
-
-const QuoteIcon = () => (
-  <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style={{ opacity: 0.18 }}>
-    <path d="M14.017 21v-7.391c0-5.704 3.731-9.57 8.983-10.609l.995 2.151c-2.432.917-3.995 3.638-3.995 5.849h4v10h-9.983zm-14.017 0v-7.391c0-5.704 3.748-9.57 9-10.609l.996 2.151c-2.433.917-3.996 3.638-3.996 5.849h3.983v10h-9.983z"/>
-  </svg>
-)
+import { fadeInUp, staggerContainer, viewportOptions } from '../utils/animations'
+import { RiStarFill, RiDoubleQuotesL, RiArrowLeftLine, RiArrowRightLine } from 'react-icons/ri'
 
 function TestimonialCard({ testimonial, index }) {
   return (
     <motion.div
-      initial={{ opacity: 0, y: 32 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-40px' }}
-      transition={{ delay: index * 0.1, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={{ y: -6, transition: { duration: 0.3 } }}
-      style={{
-        background: 'linear-gradient(145deg, rgba(255,249,243,0.97) 0%, rgba(250,244,238,0.93) 100%)',
-        borderRadius: 20,
-        padding: '28px 26px',
-        boxShadow: '0 4px 24px rgba(92,61,46,0.10), 0 1px 4px rgba(92,61,46,0.06)',
-        border: '1px solid rgba(160,114,74,0.14)',
-        display: 'flex',
-        flexDirection: 'column',
-        gap: 0,
-        backdropFilter: 'blur(8px)',
-        cursor: 'default',
-        transition: 'box-shadow 0.3s ease',
-        position: 'relative',
-        overflow: 'hidden',
-      }}
-      className="testimonial-card"
+      variants={fadeInUp}
+      custom={index * 0.1}
+      className="card-dark rounded-2xl p-6 sm:p-7 border border-white/6 hover:border-lime/15 transition-all duration-300 flex flex-col"
     >
-      {/* Subtle gradient accent top */}
-      <div style={{
-        position: 'absolute',
-        top: 0, left: 0, right: 0,
-        height: 3,
-        background: 'linear-gradient(90deg, var(--caramel), var(--warm-tan), transparent)',
-        borderRadius: '20px 20px 0 0',
-      }} />
+      <RiDoubleQuotesL className="text-lime/30 text-3xl mb-4" />
 
-      {/* Quote icon */}
-      <div style={{ color: 'var(--caramel)', marginBottom: 14 }}>
-        <QuoteIcon />
-      </div>
-
-      {/* Stars */}
-      <div style={{ display: 'flex', gap: 3, marginBottom: 14, color: '#c8873a' }}>
-        {Array.from({ length: testimonial.rating }).map((_, i) => (
-          <StarIcon key={i} />
-        ))}
-      </div>
-
-      {/* Review text */}
-      <p style={{
-        fontFamily: "'Lora', serif",
-        fontSize: 13.5,
-        lineHeight: 1.78,
-        color: 'var(--text-mid)',
-        margin: '0 0 22px',
-        flex: 1,
-      }}>
+      <p className="text-chalk/65 text-sm leading-relaxed flex-1 mb-5">
         "{testimonial.content}"
       </p>
 
-      {/* Divider */}
-      <div style={{ height: 1, background: 'linear-gradient(90deg, rgba(160,114,74,0.2), transparent)', marginBottom: 18 }} />
+      {/* Stars */}
+      <div className="flex gap-1 mb-5">
+        {Array.from({ length: testimonial.rating }).map((_, i) => (
+          <RiStarFill key={i} className="text-lime text-xs" />
+        ))}
+      </div>
 
-      {/* Author row */}
-      <div style={{ display: 'flex', alignItems: 'center', gap: 13 }}>
-        {/* Profile image */}
-        <div style={{
-          width: 46,
-          height: 46,
-          borderRadius: '50%',
-          overflow: 'hidden',
-          border: '2.5px solid rgba(160,114,74,0.3)',
-          boxShadow: '0 4px 12px rgba(92,61,46,0.18)',
-          flexShrink: 0,
-          background: 'var(--latte)',
-        }}>
+      {/* Author */}
+      <div className="flex items-center gap-3 pt-5 border-t border-white/8">
+        <div className="w-10 h-10 rounded-full bg-lime/20 flex items-center justify-center text-lime text-xs font-bold shrink-0 relative overflow-hidden">
           <img
             src={testimonial.avatar}
             alt={testimonial.name}
-            style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
-            onError={(e) => {
-              e.target.style.display = 'none'
-              e.target.parentElement.style.display = 'flex'
-              e.target.parentElement.style.alignItems = 'center'
-              e.target.parentElement.style.justifyContent = 'center'
-              e.target.parentElement.innerHTML = `<span style="font-family:'Josefin Sans',sans-serif;font-size:13px;font-weight:700;color:var(--espresso)">${testimonial.initials}</span>`
-            }}
+            className="absolute inset-0 w-full h-full object-cover rounded-full"
+            onError={(e) => { e.target.style.display = 'none' }}
           />
+          <span>{testimonial.initials}</span>
         </div>
-
         <div>
-          <p style={{
-            fontFamily: "'Josefin Sans', sans-serif",
-            fontWeight: 700,
-            fontSize: 13,
-            letterSpacing: '0.04em',
-            color: 'var(--text-dark)',
-            margin: '0 0 2px',
-          }}>{testimonial.name}</p>
-          <p style={{
-            fontFamily: "'Josefin Sans', sans-serif",
-            fontSize: 11,
-            color: 'var(--caramel)',
-            fontWeight: 600,
-            letterSpacing: '0.06em',
-            margin: '0 0 1px',
-          }}>{testimonial.role}</p>
-          <p style={{
-            fontFamily: "'Lora', serif",
-            fontSize: 10.5,
-            color: 'var(--text-soft)',
-            margin: 0,
-            fontStyle: 'italic',
-          }}>{testimonial.location}</p>
+          <p className="text-white font-semibold text-sm">{testimonial.name}</p>
+          <p className="text-chalk/40 text-xs">{testimonial.role}</p>
+          <p className="text-lime/50 text-xs">{testimonial.location}</p>
         </div>
       </div>
     </motion.div>
@@ -133,101 +47,65 @@ function TestimonialCard({ testimonial, index }) {
 
 export function Testimonials() {
   return (
-    <section id="testimonials" style={{ background: 'var(--surface)', padding: '72px 0 80px' }}>
-      <div style={{ maxWidth: 1080, margin: '0 auto', padding: '0 24px' }}>
+    <section id="testimonials" className="py-20 sm:py-28">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12">
 
         {/* Header */}
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-14">
+          <motion.div
+            initial="hidden" whileInView="visible" viewport={viewportOptions} variants={fadeInUp}
+          >
+            <span className="section-label block mb-5">Testimonials</span>
+            <h2 className="font-display text-4xl sm:text-5xl font-bold text-white leading-tight">
+              Loved by Café Owners<br />
+              <span className="text-gradient-lime">Across the Philippines</span>
+            </h2>
+          </motion.div>
+
+          {/* Nav arrows */}
+          <motion.div
+            initial="hidden" whileInView="visible" viewport={viewportOptions}
+            variants={fadeInUp} custom={0.1}
+            className="flex items-center gap-3 shrink-0"
+          >
+            <button className="w-10 h-10 rounded-full card-dark border border-white/10 flex items-center justify-center text-chalk/60 hover:text-white hover:border-lime/30 transition-all">
+              <RiArrowLeftLine />
+            </button>
+            <button className="w-10 h-10 rounded-full bg-lime flex items-center justify-center text-ink hover:bg-lime-soft transition-all">
+              <RiArrowRightLine />
+            </button>
+          </motion.div>
+        </div>
+
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.55 }}
-          style={{ textAlign: 'center', marginBottom: 52 }}
+          initial="hidden" whileInView="visible" viewport={viewportOptions}
+          variants={staggerContainer}
+          className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4"
         >
-          <p style={{
-            fontFamily: "'Josefin Sans', sans-serif",
-            fontSize: 11,
-            fontWeight: 700,
-            letterSpacing: '0.26em',
-            textTransform: 'uppercase',
-            color: 'var(--caramel)',
-            margin: '0 0 12px',
-          }}>Customer Reviews</p>
-
-          <h2 style={{
-            fontFamily: "'Playfair Display', serif",
-            fontWeight: 700,
-            fontStyle: 'italic',
-            fontSize: 'clamp(26px, 3.8vw, 38px)',
-            color: 'var(--text-dark)',
-            margin: '0 0 14px',
-            lineHeight: 1.25,
-          }}>
-            Trusted by Café Owners<br />
-            <span style={{ color: 'var(--caramel)' }}>Across the Philippines</span>
-          </h2>
-
-          <p style={{
-            fontFamily: "'Lora', serif",
-            fontSize: 14,
-            color: 'var(--text-mid)',
-            maxWidth: 500,
-            margin: '0 auto',
-            lineHeight: 1.7,
-            fontStyle: 'italic',
-          }}>
-            Real stories from real café owners who transformed their operations with MyCAFE.
-          </p>
-        </motion.div>
-
-        {/* Cards grid */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(3, 1fr)',
-          gap: 18,
-        }} className="testimonials-grid">
           {testimonials.map((t, i) => (
             <TestimonialCard key={t.id} testimonial={t} index={i} />
           ))}
-        </div>
+        </motion.div>
 
         {/* Bottom tag strip */}
         <motion.div
-          initial={{ opacity: 0 }}
-          whileInView={{ opacity: 1 }}
-          viewport={{ once: true }}
-          transition={{ delay: 0.3, duration: 0.5 }}
-          style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 40, justifyContent: 'center' }}
+          initial="hidden" whileInView="visible" viewport={viewportOptions}
+          variants={fadeInUp} custom={0.2}
+          className="mt-10 overflow-hidden"
         >
-          {['Café Management', 'Order Tracking', 'Sales Analytics', 'Inventory Control', 'Staff Scheduling', 'AI Assistant', 'Philippines'].map((tag, i) => (
-            <span key={i} style={{
-              padding: '6px 16px',
-              borderRadius: 999,
-              fontSize: 11,
-              fontFamily: "'Josefin Sans', sans-serif",
-              fontWeight: i === 0 || i === 6 ? 700 : 600,
-              letterSpacing: '0.06em',
-              background: i === 0 || i === 6 ? 'var(--espresso)' : 'transparent',
-              color: i === 0 || i === 6 ? 'var(--cream)' : 'var(--text-soft)',
-              border: i === 0 || i === 6 ? '1px solid var(--espresso)' : '1px solid rgba(160,114,74,0.25)',
-            }}>
-              {tag}
-            </span>
-          ))}
+          <div className="flex flex-wrap gap-2">
+            {['Café Management','Order Tracking','Analytics','Inventory','Staff Management','Mobile POS','Philippines'].map((tag, i) => (
+              <span key={i} className={`px-4 py-1.5 rounded-full text-xs font-medium border ${
+                i % 3 === 0
+                  ? 'bg-lime text-ink border-lime font-bold'
+                  : 'border-white/10 text-chalk/50'
+              }`}>
+                {tag}
+              </span>
+            ))}
+          </div>
         </motion.div>
       </div>
-
-      <style>{`
-        .testimonial-card:hover {
-          box-shadow: 0 12px 40px rgba(92,61,46,0.16), 0 2px 8px rgba(92,61,46,0.08) !important;
-        }
-        @media (max-width: 900px) {
-          .testimonials-grid { grid-template-columns: repeat(2, 1fr) !important; }
-        }
-        @media (max-width: 560px) {
-          .testimonials-grid { grid-template-columns: 1fr !important; }
-        }
-      `}</style>
     </section>
   )
 }

@@ -55,6 +55,6 @@ export const features = [
 ];
 
 export const footerLinks = {
-  Products:       ['App Download', 'Features', 'Pricing', 'Changelog'],
+  Products:       ['App Download', 'Features'],
   'Follow us':    ['Instagram', 'Facebook', 'YouTube'],
 };

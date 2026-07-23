@@ -126,7 +126,11 @@ export function DownloadCTA() {
               margin:'0 0 22px',
             }}>Join over 1,000 café owners already growing with MyCAFE. Download free and transform your business in minutes.</p>
             <div className="download-btns" style={{ display:'flex', gap:12 }}>
-              <a href="#" style={{
+              <a
+                href="https://play.google.com/store/search?q=mycafe&c=apps"
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{
                 display:'flex', alignItems:'center', gap:8,
                 padding:'10px 20px', borderRadius:12,
                 fontFamily:"'Josefin Sans',sans-serif",
